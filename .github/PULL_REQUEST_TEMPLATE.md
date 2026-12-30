@@ -8,6 +8,6 @@ Include commands and results. Distinguish browser samples, simulator, mock devic
 
 ## Before review
 
-- [ ] I checked that the diff contains no personal data, logs, credentials, signing files or SDK binaries.
+- [ ] I ran the local privacy check and reviewed all commits for personal data, credentials, logs, signing files and SDK binaries.
 - [ ] I preserved explicit consent and the safeguards against duplicate sends and saves.
 - [ ] I added or updated relevant tests and instructions, or explained why they do not apply.

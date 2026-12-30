@@ -30,11 +30,32 @@ For iOS, read the [third-party terms](THIRD_PARTY_NOTICES.md) first. Install Xco
 
 The opt-in Codex, hosted relay and physical phone checks can touch an account, expose a temporary endpoint or replace a running app. They are unnecessary for a first change. Never use someone else's conversation or pairing for a test.
 
+## Before pushing
+
+Your branch and its entire history become visible when pushed to a public repository. Use a public handle and the GitHub noreply address from your email settings. Check both Git identities locally, including any global defaults. Keep personal settings in ignored files and use synthetic examples. Avoid putting private issue references in branch names, commits or pull requests.
+
+Run these checks in a Git clone with Python 3. Use the remote that tracks the project’s main branch, typically `upstream` on a fork or `origin` on a direct clone.
+
+```sh
+git fetch origin main
+git diff --cached
+python3 -B scripts/check_privacy.py --staged
+# After committing, review everything that would be shared.
+git diff origin/main...HEAD
+python3 -B scripts/check_privacy.py --range origin/main..HEAD
+```
+
+The [checker](scripts/check_privacy.py) looks for common credentials, email addresses, personal paths, signing data, private files and unreviewed media. It checks every commit in the range, even if a later commit removed a file. Review the changes yourself as well. If the check flags an object, locate its ID locally with `git ls-files --stage` or `git rev-list --objects HEAD`. Keep the output private. Remove sensitive content from all affected unpublished commits. If anything was already exposed, follow [SECURITY.md](SECURITY.md).
+
+For a new screenshot or clip, review every frame and its metadata and confirm the right to publish it. Include the reviewed file and its Git blob ID in the checker’s media list in the same commit. Run `python3 -B scripts/test_check_privacy.py` when changing these rules.
+
 ## Open a pull request
 
-1. Fork the repository and make a focused branch. Include a failing example or a short reproduction for a bug.
+1. Fork the repository and make a focused branch from current `main`. Target `main` in your pull request. Include a failing example or a short reproduction for a bug.
 2. Preserve explicit confirmation for sharing, sending and saving. Keep browse-only access read-only. A network failure must never trigger a second send.
 3. Describe what you tried and what remains untested. Distinguish browser, iOS Simulator, mock glasses, physical devices, local WebRTC and paid service results.
 4. Check your diff for secrets and private data. Use only synthetic examples. Keep generated builds, SDKs and personal signing settings out of Git.
+
+Update your branch if the base changes. The privacy check and both Node.js jobs must pass, and review threads must be resolved before merge. CI runs after the push, so check locally first.
 
 Submit only work you have the right to contribute under the [project license](LICENSE). Identify dependencies and their terms in your pull request.

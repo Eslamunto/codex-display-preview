@@ -25,6 +25,8 @@ Both samples use built-in text. You need no package install, extension, account,
 
 ## Make a first contribution
 
+Development happens here. Open **Issues** and filter by **good first issue** to find available work. Start a branch from `main` and follow the [contribution guide](CONTRIBUTING.md). For a specific version, choose a source archive under **Releases**.
+
 Try breaking a page with an emoji, test where focus goes after Back, or show how the phone header behaves at larger text sizes. [Pick one of five starter issues](CONTRIBUTING.md#pick-a-first-task). Each includes a way to reproduce the behavior and a definition of done. Four need only Node.js and a browser.
 
 ## What works today

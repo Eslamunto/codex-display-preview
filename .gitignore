@@ -41,3 +41,17 @@ __pycache__/
 *.pyc
 CodexDisplay-*.md
 CodexVision-*.md
+
+# Keep personal captures and local project settings out of the staging area.
+/*.jpg
+/*.jpeg
+/*.heic
+/*.png
+/*.mov
+/*.mp4
+/.codex/
+/.aws/
+*.har
+*.crash
+*.ips
+.dev.vars*
