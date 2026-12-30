@@ -15,13 +15,15 @@ export const prompts = [
   'List the files in the Demo project.',
 ];
 
+const graphemes = new Intl.Segmenter(undefined, {granularity:'grapheme'});
+
 // Bound lines for large glyphs and unbroken identifiers as well as English prose.
 export function paginate(text) {
   const parts = [];
   let part = '', weight = 0;
   for (const word of text.trim().replace(/\s+/gu,' ').split(' ')) {
-    const chars = [...word];
-    const size = ch => /[ -~]/.test(ch) ? 1 : 2;
+    const chars = Array.from(graphemes.segment(word), ({segment}) => segment);
+    const size = ch => /^[ -~]$/.test(ch) ? 1 : 2;
     const total = chars.reduce((n,c) => n + size(c), 0);
     if (part && weight + total + 1 > 108) { parts.push(part); part = ''; weight = 0; }
     if (part) { part += ' '; weight++; }
