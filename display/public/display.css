@@ -1,0 +1,80 @@
+:root {
+  color-scheme: dark;
+  --aqua: #7ce4ff;
+  --ice: #d6f6ff;
+  --muted: #c3d1dc;
+  --panel: #232b34;
+  background: #000;
+  color: white;
+  font: 500 clamp(18px,4.65vmin,46px)/1.23 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box }
+body,html,#root { width:100%;height:100%;margin:0 }
+body { overflow:hidden }
+#root {
+  display:flex;flex-direction:column; gap:.48rem;
+  max-width:24rem;margin:auto;padding:.85rem 1rem 1rem;
+  overflow-y:auto;scrollbar-width:none;scroll-padding:.6rem;
+}
+header,button,.line,.cluster { display:flex;align-items:center;gap:.58rem }
+header { justify-content:space-between;min-height:2.25rem;margin-bottom:.26rem }
+h1,h2,p { margin:0;overflow-wrap:anywhere }
+h1 { font-size:1.23rem;letter-spacing:-.035em;line-height:1.12 }
+h2,.caption { font-weight:600;font-size:.88rem;color:var(--muted) }
+h2 { margin-top:.38rem }
+.logo { width:1.95rem;height:1.95rem;background:var(--aqua);mask:url('./lens.svg') center/contain no-repeat }
+svg { width:1.17rem;height:1.17rem;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round }
+button,input,textarea {
+  font:inherit;color:inherit;background:var(--panel);border:2px solid transparent;
+  border-radius:1.06rem;flex-shrink:0;padding:.55rem .8rem;min-height:2.74rem;
+}
+button { cursor:pointer;font-weight:600;text-align:left;line-height:1.18 }
+button .label { flex:1;min-width:0;overflow-wrap:anywhere }
+button .label small { color:var(--muted);display:block;font-size:.83rem;font-weight:500;margin-top:.14rem }
+button .art { color:var(--aqua);display:grid;place-items:center;width:1.8rem;height:1.8rem;background:#183e4b;border-radius:50%;flex:none }
+.art svg { width:1.04rem;height:1.04rem }
+button .violet { color:#d3c1ff;background:#3d3356 }
+button .tail { margin-left:auto;width:1rem;color:var(--muted) }
+button.primary { color:var(--aqua);background:#163e4d }
+button.small { min-height:2.04rem;font-size:.82rem;padding:.35rem .65rem;border-radius:3rem;gap:.35rem;white-space:nowrap }
+.small svg { width:.95rem;height:.95rem }
+.online { color:#92f4cc }
+button:focus { outline:none;background:var(--ice);border-color:white;color:#051d29;box-shadow:0 0 .55rem #43c5ff55 }
+button:focus .label small,button:focus .tail { color:#254755 }
+button:focus .art { color:white;background:#116584 }
+button:active { background:var(--aqua) }
+.cluster { margin-top:auto;gap:.45rem;flex-wrap:wrap }
+.cluster button { flex:1;justify-content:center;min-width:max-content }
+p { font-size:1rem;line-height:1.34 }
+.copy { white-space:pre-wrap;overflow-wrap:anywhere }
+.notice { color:#ffda91 }
+.detail { font-size:.86rem;color:var(--muted) }
+.caption { color:var(--aqua) }
+input,textarea { width:100%;resize:none;outline:0;caret-color:white }
+input:focus,textarea:focus { border-color:var(--aqua);background:#152c38 }
+input::placeholder,textarea::placeholder { color:var(--muted) }
+input { letter-spacing:.17em }
+input::placeholder { letter-spacing:normal }
+textarea { height:4.35rem }
+hr { width:100%;border:0;border-top:2px solid #324153;margin:.16rem 0 }
+#root[data-screen=home] > button:not(.small) { flex-grow:1;max-height:3.87rem }
+#root[data-screen=home] > button.primary { max-height:3rem }
+#root[data-screen=home] header { margin-bottom:.48rem }
+#root[data-screen=home] h2 { margin-top:.6rem }
+/* Fit the two quick questions on a square display without reducing type size. */
+#root[data-screen=compose] { gap:.35rem }
+#root[data-screen=compose] h2 { margin-top:.18rem }
+#root[data-screen=answer] .copy { font-size:1.11rem }
+.counter { white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--aqua);font-weight:600;font-size:.86rem }
+progress { accent-color:var(--aqua);height:.45rem;width:100%;margin:.4rem 0 }
+.digits { font-size:2rem;font-weight:700;letter-spacing:.06em;text-align:center;font-variant-numeric:tabular-nums;color:var(--aqua) }
+#root[data-screen^=saved-] header { margin-bottom:.05rem }
+#root[data-screen^=saved-] .caption { font-size:.81rem;overflow-wrap:anywhere }
+#root[data-screen^=saved-] .cluster { margin-top:0 }
+#root[data-screen^=saved-] .cluster button { padding:.45rem .55rem;min-height:2.35rem;font-size:.89rem;gap:.22rem }
+#root[data-screen^=saved-] .cluster button.small { font-size:.8rem }
+#root[data-screen^=saved-] .copy { font-size:1rem;line-height:1.25 }
+#root[data-screen^=saved-] .thread { font-size:.95rem;min-height:3.2rem;padding:.37rem .7rem }
+#root[data-screen^=saved-] .thread small { font-size:.79rem }
+#root[data-screen^=saved-] .thread .label { display:block }

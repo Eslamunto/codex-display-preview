@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a reproducible problem using synthetic data.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security or privacy concerns, follow SECURITY.md instead.
+        Keep personal media, transcripts, pairing details, local paths, device IDs and raw logs out of this form.
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where did you see it?
+      multiple: true
+      options:
+        - Browser sample
+        - Browser with the Meta simulator
+        - iOS Simulator with mock glasses
+        - iPhone
+        - Physical glasses or band
+        - Mac bridge or relay
+        - Local WebRTC
+        - Live service
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Revision and relevant versions
+      placeholder: Commit or build, operating system, browser or Node version
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps using sample data
+      description: Start from a known screen. Include the controls or keys you used.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected and observed results
+      description: If delivery was uncertain, check the original conversation. Do not repeat a send to reproduce it.
+    validations:
+      required: true

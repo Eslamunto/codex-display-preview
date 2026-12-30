@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "name": "Codex Display",
+  "description": "Ask about the Demo project and read answers on your glasses.",
+  "appearance": {
+    "theme_color": "#17A9C9",
+    "icon": { "src": "../lens.svg" }
+  }
+}

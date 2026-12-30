@@ -1,0 +1,22 @@
+{
+  "name": "@codex-display/bridge",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.12"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "doctor": "node src/doctor.ts",
+    "test": "node --test test/*.test.ts",
+    "test:live": "node --test test/live.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test",
+    "test:ios": "node test-ios.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2"
+  }
+}

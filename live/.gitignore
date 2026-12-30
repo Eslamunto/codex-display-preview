@@ -1,0 +1,4 @@
+LivePeer.xcodeproj/
+.env
+.env.*
+!.env.example

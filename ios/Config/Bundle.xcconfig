@@ -1,0 +1,3 @@
+// Keep device signing identity local. Reuse the same ID on upgrades to keep pairings.
+CODEX_DISPLAY_BUNDLE_ID = app.codexdisplay
+#include? "../Local.xcconfig"

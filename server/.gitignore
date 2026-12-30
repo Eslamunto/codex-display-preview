@@ -1,0 +1,7 @@
+.tmp/
+node_modules/
+.env*
+*.log
+CodexDisplay-*.md
+CodexVision-*.md
+projects.json

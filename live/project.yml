@@ -1,0 +1,20 @@
+# Standalone simulator tests, with the same WebRTC binary as the iOS app.
+name: LivePeer
+targets:
+  LivePeerTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.2"
+    sources:
+      - ../ios/Display/Live
+      - Tests
+    dependencies:
+      - framework: ../ios/Frameworks/WebRTC.xcframework
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.codexdisplay.peertests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+    scheme:
+      testTargets: [LivePeerTests]

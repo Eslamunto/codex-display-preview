@@ -1,0 +1,4 @@
+# Merged with the owner's v3 agent configuration for this process only.
+version: "3"
+agent:
+  web_addr: false

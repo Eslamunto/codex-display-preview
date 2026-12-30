@@ -1,0 +1,21 @@
+name: Feature proposal
+description: Suggest a change to an interaction or development workflow.
+body:
+  - type: textarea
+    attributes:
+      label: What were you trying to do?
+      description: Use an invented example. Leave private information out.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How should it work?
+      description: Which device and controls would you use? What would need explicit approval?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How could someone verify it?
+      description: Suggest a sample, a test or a specific wearer observation.
+    validations:
+      required: true
