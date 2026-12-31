@@ -21,6 +21,16 @@ test('pages preserve words, wide characters and long identifiers',()=>{
   assert.ok(pages.some(p=>p==='山'.repeat(54)));
 });
 
+test('page breaks keep combining accents and family emoji together',()=>{
+  for (const [prefix,cluster] of [['a'.repeat(107),'e\u0301'],['b'.repeat(106),'👨‍👩‍👧‍👦']]) {
+    const message=prefix+cluster;
+    const pages=paginate(message);
+    assert.equal(pages.join(''),message);
+    assert.ok(pages.every(page=>page.length>0));
+    assert.ok(pages.some(page=>page.includes(cluster)));
+  }
+});
+
 async function fixture(t) {
   let time=0,token;
   const turns=[];
